@@ -1,0 +1,28 @@
+{
+  "timeline": [
+    {"hour": "00:00", "ures": 100, "security_score": 100, "energy_score": 100},
+    {"hour": "01:00", "ures": 100, "security_score": 100, "energy_score": 100},
+    {"hour": "02:00", "ures": 91, "security_score": 88, "energy_score": 95, "annotation": "S006: Off-duty egress anomaly — NEVER_AUTO intercept"},
+    {"hour": "03:00", "ures": 91, "security_score": 88, "energy_score": 95},
+    {"hour": "04:00", "ures": 91, "security_score": 88, "energy_score": 95},
+    {"hour": "05:00", "ures": 91, "security_score": 88, "energy_score": 95},
+    {"hour": "06:00", "ures": 73, "security_score": 73, "energy_score": 73, "annotation": "S001: Idle BIM GPU nodes detected at DUTY start"},
+    {"hour": "07:00", "ures": 73, "security_score": 73, "energy_score": 73},
+    {"hour": "08:00", "ures": 51, "security_score": 42, "energy_score": 64, "annotation": "S003 + S004: IAM & DB encryption issues found"},
+    {"hour": "09:00", "ures": 29, "security_score": 18, "energy_score": 46, "annotation": "S002 + S005: Public bucket & scanner collision detected"},
+    {"hour": "10:00", "ures": 45, "security_score": 40, "energy_score": 52, "annotation": "S002 AUTO-REMEDIATED: S3 ACL set to private"},
+    {"hour": "11:00", "ures": 51, "security_score": 42, "energy_score": 64, "annotation": "S005 AUTO-REMEDIATED: Nessus scan rescheduled to 02:00"},
+    {"hour": "12:00", "ures": 51, "security_score": 42, "energy_score": 64},
+    {"hour": "13:00", "ures": 51, "security_score": 42, "energy_score": 64},
+    {"hour": "14:00", "ures": 29, "security_score": 18, "energy_score": 46},
+    {"hour": "15:00", "ures": 29, "security_score": 18, "energy_score": 46},
+    {"hour": "16:00", "ures": 29, "security_score": 18, "energy_score": 46},
+    {"hour": "17:00", "ures": 29, "security_score": 18, "energy_score": 46},
+    {"hour": "18:00", "ures": 29, "security_score": 18, "energy_score": 46},
+    {"hour": "19:00", "ures": 29, "security_score": 18, "energy_score": 46},
+    {"hour": "20:00", "ures": 29, "security_score": 18, "energy_score": 46},
+    {"hour": "21:00", "ures": 29, "security_score": 18, "energy_score": 46},
+    {"hour": "22:00", "ures": 29, "security_score": 18, "energy_score": 46},
+    {"hour": "23:00", "ures": 29, "security_score": 18, "energy_score": 46}
+  ]
+}

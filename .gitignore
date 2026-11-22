@@ -1,0 +1,28 @@
+# Environment variables — never commit real secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+*.egg-info/
+
+# Node
+node_modules/
+dist/
+.next/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local editor / AI agent settings
+.claude/
+.vscode/
+.idea/
+
+# ngrok binary (large, not needed in repo)
+ngrok.exe
+ngrok.zip

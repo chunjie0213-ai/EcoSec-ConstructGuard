@@ -1,0 +1,253 @@
+[
+  {
+    "id": "S001",
+    "title": "Off-Hours Idle BIM GPU Nodes",
+    "resource": "ec2://g4dn.2xlarge (×3)",
+    "resource_id": "ec2-bim-gpu",
+    "severity": "HIGH",
+    "action_type": "PENDING_APPROVAL",
+    "remediated": false,
+    "security_findings": [
+      {
+        "rule": "idle_instance_no_schedule",
+        "score_impact": -15
+      }
+    ],
+    "energy_findings": [
+      {
+        "rule": "off_hours_idle_gpu_compute",
+        "score_impact": -4,
+        "carbon_multiplier": 5.0,
+        "kgco2_per_day": 4.97,
+        "calculation": "3 × 8h × 0.4kW × 1.2 PUE × 0.431 GEF = 4.97 kgCO2e/day"
+      }
+    ],
+    "ures_before": 73,
+    "ures_after": 91,
+    "savings_usd": 140,
+    "savings_co2": 4.97,
+    "recommendation": "Scale down to 1 instance at 22:00 (OFF_DUTY), scale up at 06:00 (DUTY)"
+  },
+  {
+    "id": "S002",
+    "title": "Public BIM Storage Bucket",
+    "resource": "s3://hilti-bim-assets-prod",
+    "resource_id": "s3-bim-assets",
+    "severity": "CRITICAL",
+    "action_type": "AUTO_EXECUTE",
+    "remediated": false,
+    "security_findings": [
+      {
+        "rule": "public_storage_bucket",
+        "score_impact": -22
+      }
+    ],
+    "energy_findings": [
+      {
+        "rule": "bot_crawler_egress",
+        "score_impact": -6,
+        "kgco2_per_day": 0.8,
+        "calculation": "~12,400 bot-crawler requests/day × egress carbon factor"
+      }
+    ],
+    "ures_before": 29,
+    "ures_after": 45,
+    "savings_usd": 23,
+    "savings_co2": 0.8,
+    "recommendation": "Set bucket ACL to private, enable access logging — ISO 27001 §8.1.3"
+  },
+  {
+    "id": "S003",
+    "title": "Over-Permissioned IAM Role",
+    "resource": "iam://hilti-cicd-deployer",
+    "resource_id": "iam-cicd",
+    "severity": "HIGH",
+    "action_type": "PENDING_APPROVAL",
+    "remediated": false,
+    "security_findings": [
+      {
+        "rule": "iam_overpermission",
+        "score_impact": -15
+      }
+    ],
+    "energy_findings": [
+      {
+        "rule": "excessive_api_calls",
+        "score_impact": -4,
+        "kgco2_per_day": 0.3,
+        "calculation": "~3,200 excess out-of-scope API calls/day"
+      }
+    ],
+    "ures_before": 51,
+    "ures_after": 61,
+    "savings_usd": 8,
+    "savings_co2": 0.3,
+    "recommendation": "Replace AdministratorAccess with scoped deploy-only policy"
+  },
+  {
+    "id": "S004",
+    "title": "Unencrypted Project Database",
+    "resource": "rds://hilti-project-db-prod",
+    "resource_id": "rds-main",
+    "severity": "HIGH",
+    "action_type": "PENDING_APPROVAL",
+    "remediated": false,
+    "security_findings": [
+      {
+        "rule": "db_no_encryption",
+        "score_impact": -16,
+        "compliance": "ISO27001-A.10.1, PDPA"
+      }
+    ],
+    "energy_findings": [
+      {
+        "rule": "compliance_scan_peak_overhead",
+        "score_impact": -4,
+        "carbon_multiplier": 1.2,
+        "kgco2_per_day": 0.4,
+        "calculation": "2.1 CPU-hrs/day compliance scan overhead at DUTY hours"
+      }
+    ],
+    "ures_before": 61,
+    "ures_after": 73,
+    "savings_usd": 12,
+    "savings_co2": 0.4,
+    "recommendation": "Enable AES-256 encryption at rest, schedule key rotation at 02:00 maintenance window"
+  },
+  {
+    "id": "S005",
+    "title": "Security Scan During Duty Hours",
+    "resource": "scanner://vuln-scanner-01",
+    "resource_id": "scanner-main",
+    "severity": "MEDIUM",
+    "action_type": "AUTO_EXECUTE",
+    "remediated": false,
+    "security_findings": [
+      {
+        "rule": "scan_schedule_suboptimal",
+        "score_impact": -2
+      }
+    ],
+    "energy_findings": [
+      {
+        "rule": "peak_compute_collision",
+        "score_impact": -8,
+        "carbon_multiplier": 1.5,
+        "kgco2_per_day": 1.8,
+        "calculation": "35% CPU spike collision across 8h DUTY window"
+      }
+    ],
+    "ures_before": 45,
+    "ures_after": 51,
+    "savings_usd": 31,
+    "savings_co2": 1.8,
+    "recommendation": "Reschedule Nessus vulnerability scan from 09:00 → 02:00 (OFF_DUTY)"
+  },
+  {
+    "id": "S007",
+    "title": "Live HTTP Flood / CPU Exhaustion Attack",
+    "resource": "api://constructguard-backend:8000",
+    "resource_id": "api-gateway-main",
+    "severity": "CRITICAL",
+    "action_type": "AUTO_EXECUTE",
+    "remediated": true,
+    "detected_at": null,
+    "security_findings": [
+      {
+        "rule": "app_layer_ddos",
+        "score_impact": -35
+      }
+    ],
+    "energy_findings": [
+      {
+        "rule": "malicious_cpu_spike",
+        "score_impact": -25,
+        "carbon_multiplier": 2.0,
+        "kgco2_per_day": 8.4,
+        "calculation": "100% CPU × sustained flood duration × 2.0 attack multiplier × 0.431 GEF"
+      }
+    ],
+    "ures_before": 100,
+    "ures_after": 100,
+    "savings_usd": 120,
+    "savings_co2": 8.4,
+    "recommendation": "Activate WAF rate-limiting — block source IP, drop flood packets at edge, auto-scale cooldown"
+  },
+  {
+    "id": "S008",
+    "title": "TLS Certificate Nearing Expiry",
+    "resource": "acm://hilti-constructguard-prod.hilti.com",
+    "resource_id": "acm-tls-prod",
+    "severity": "LOW",
+    "action_type": "AUTO_EXECUTE",
+    "remediated": false,
+    "security_findings": [
+      {
+        "rule": "tls_cert_expiry_warning",
+        "score_impact": -3
+      }
+    ],
+    "energy_findings": [
+      {
+        "rule": "tls_renewal_compute_overhead",
+        "score_impact": -1,
+        "kgco2_per_day": 0.05,
+        "calculation": "Certificate renewal process: 0.05 kgCO₂e/day overhead during renewal window"
+      }
+    ],
+    "ures_before": 95,
+    "ures_after": 98,
+    "savings_usd": 2,
+    "savings_co2": 0.05,
+    "recommendation": "Renew TLS certificate via ACM auto-renewal — certificate expires in 14 days"
+  },
+  {
+    "id": "S006",
+    "title": "Off-Duty Egress Anomaly",
+    "resource": "network://vpc-egress-ap-southeast-1",
+    "resource_id": "vpc-main",
+    "severity": "CRITICAL",
+    "action_type": "NEVER_AUTO",
+    "remediated": false,
+    "security_findings": [
+      {
+        "rule": "offpeak_egress_spike",
+        "score_impact": -12
+      }
+    ],
+    "energy_findings": [
+      {
+        "rule": "anomalous_data_transfer",
+        "score_impact": -5,
+        "kgco2_per_day": 1.1,
+        "calculation": "8.2 GB unexpected transfer × egress carbon coefficient"
+      }
+    ],
+    "ures_before": 91,
+    "ures_after": 100,
+    "savings_usd": 19,
+    "savings_co2": 1.1,
+    "recommendation": "Human review required — cannot distinguish employee from attacker",
+    "oncall_context": {
+      "account": "ahmad.razif@hilti.com",
+      "ip": "180.134.22.91",
+      "ip_seen_before": true,
+      "last_login": "Yesterday 17:43, same IP",
+      "action": "Downloaded structural-floor-B2.ifc (8.2 GB)",
+      "risk_hint": "LOW",
+      "dlp_rule": {
+        "rule_id": "context_aware_dlp_threshold",
+        "condition": "context == 'OFF_DUTY' AND egress_gb > 5.0",
+        "triggered_at": "02:17 MYT",
+        "context": "OFF_DUTY",
+        "threshold_gb": 5.0,
+        "actual_gb": 8.2,
+        "thresholds": {
+          "DUTY": 50,
+          "OFF_DUTY": 5
+        },
+        "verdict": "THRESHOLD_BREACHED"
+      }
+    }
+  }
+]
